@@ -1,0 +1,10 @@
+pluginManagement {
+    repositories {
+        maven { url = 'https://maven.fabricmc.net/' }
+        maven { url = 'https://maven.legacyfabric.net/' }
+        maven { url = 'https://repo.legacyfabric.net/legacyfabric/' }
+        gradlePluginPortal()
+    }
+}
+rootProject.name = 'orbit-hitcolor-1.8.9'
+

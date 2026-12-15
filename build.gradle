@@ -1,0 +1,36 @@
+plugins {
+    id 'fabric-loom' version '1.7.4'
+    id 'legacy-looming' version '1.7.7'
+}
+
+group = 'com.orbitclient.custom'
+version = '1.0.0'
+base { archivesName = project.name.toLowerCase().replace(' ', '-') }
+
+repositories {
+    maven { url = 'https://maven.fabricmc.net/' }
+    maven { url = 'https://maven.legacyfabric.net/' }
+    maven { url = 'https://repo.legacyfabric.net/legacyfabric/' }
+    mavenCentral()
+}
+
+dependencies {
+    minecraft 'com.mojang:minecraft:1.8.9'
+    mappings legacy.yarn('1.8.9', '551')
+    modImplementation 'net.fabricmc:fabric-loader:0.16.10'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 8
+    options.compilerArgs.add('-Xlint:-options')
+}
+
+java {
+    withSourcesJar()
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand version: project.version }
+}
